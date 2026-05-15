@@ -38,6 +38,7 @@ public class ChatController {
         
         // 1. Grab the current user's role from the JWT Context
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        System.out.println("Alice's actual authorities are: " + auth.getAuthorities());
         boolean isManager = auth.getAuthorities().stream()
                 .anyMatch(a -> a.getAuthority().equals("ROLE_MANAGER"));
 
